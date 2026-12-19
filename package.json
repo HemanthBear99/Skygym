@@ -1,0 +1,38 @@
+{
+  "name": "sky-gym",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "lint": "eslint src",
+    "test": "node qa.cjs"
+  },
+  "dependencies": {
+    "@fontsource/anton": "^5",
+    "@fontsource/barlow-condensed": "^5",
+    "@fontsource/ibm-plex-mono": "^5",
+    "@fontsource/manrope": "^5",
+    "gsap": "^3",
+    "lucide-react": "^0.540.0",
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^5",
+    "eslint": "^9",
+    "lighthouse": "^12.8.2",
+    "playwright": "^1",
+    "prettier": "^3",
+    "sharp": "^0.34",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "typescript-eslint": "^8",
+    "vite": "^7"
+  }
+}
