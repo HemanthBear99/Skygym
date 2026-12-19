@@ -11,7 +11,7 @@
     500 16px Manrope,
     sans-serif;
   scroll-behavior: smooth;
-  scroll-padding: 80px 0;
+  scroll-padding: 70px 0;
 }
 ::selection {
   background: #adf319;
@@ -868,7 +868,7 @@ dialog[open] {
 @media (max-width: 800px) {
   :root {
     --pad: 5vw;
-    scroll-padding: 72px 0 80px;
+    scroll-padding: 66px 0 calc(66px + env(safe-area-inset-bottom));
   }
   .desktop {
     display: none;
@@ -1280,5 +1280,229 @@ article .art {
   }
   .hero .index {
     bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+}
+
+#experience,
+#enquire,
+#training {
+  padding-block: clamp(48px, 6svh, 96px);
+}
+#experience > h2 {
+  font-size: clamp(52px, min(9vw, 10svh), 160px);
+  margin: 16px 0 24px;
+}
+@media (min-width: 801px) {
+  #experience {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  #experience > :is(small, .rail, progress) {
+    grid-column: 1/-1;
+  }
+  .galleryControls {
+    align-self: end;
+    gap: 2vw;
+  }
+  #experience h2 br {
+    display: none;
+  }
+  .rail figure {
+    width: min(34vw, 43svh);
+  }
+  .rail figure:nth-child(3) {
+    width: min(35vw, 49svh);
+  }
+  .rail figure:nth-child(even) {
+    width: min(65vw, 93svh);
+  }
+  .rail figure:last-child {
+    margin-right: calc(95vw - min(65vw, 93svh));
+  }
+  #training h2 {
+    font-size: min(8vw, 11svh);
+    margin: 16px 0 32px;
+  }
+  .focusGrid .row button {
+    padding-block: min(2vw, 2svh);
+    font-size: clamp(28px, 3.75vw, 5svh);
+  }
+  .wizard {
+    padding: clamp(20px, 3svh, 44px);
+  }
+  .wizard .choice {
+    padding-block: clamp(10px, 1.6svh, 18px);
+  }
+  .wizard h3 {
+    margin: 20px 0;
+  }
+}
+@media (min-width: 801px) and (orientation: portrait) {
+  .hero {
+    grid-template-rows: auto auto;
+    align-content: center;
+    row-gap: 7svh;
+  }
+  .stage .art {
+    width: 63vw;
+  }
+  .orbit {
+    width: 56vw;
+  }
+  h1 {
+    font-size: 20vw;
+  }
+}
+@media (max-width: 800px) {
+  #enquire {
+    gap: 16px;
+    padding-top: 24px;
+  }
+  #enquire h2 {
+    font-size: clamp(32px, 8.6vw, 52px);
+    margin: 12px 0 0;
+  }
+  #enquire h2 br {
+    display: none;
+  }
+  .wizard progress {
+    margin-top: 10px;
+    display: block;
+  }
+  .wizard h3 {
+    margin: 16px 0;
+  }
+  .wizard .choice {
+    padding-block: 10px;
+    font-size: 21px;
+  }
+  .wizard .btn {
+    min-height: 46px;
+  }
+  .rail figure:last-child {
+    margin-right: 12vw;
+  }
+  .art[data-slot="gallery01"] strong {
+    font-size: 19cqw;
+    transform: translateY(-5%) rotate(-62deg);
+  }
+  .hero {
+    min-height: 100svh;
+    gap: clamp(14px, 3.5svh, 32px);
+  }
+}
+@media (max-width: 800px) and (max-height: 700px) {
+  .hero {
+    padding-top: 80px;
+    gap: 14px;
+  }
+  .identity small {
+    margin-bottom: 8px;
+  }
+  h1 {
+    margin-top: 12px;
+    font-size: min(30vw, 16svh);
+  }
+  .stage {
+    top: 21%;
+  }
+  .stage .art {
+    top: 26%;
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  :root {
+    scroll-padding-top: 56px;
+  }
+  header,
+  header.compact {
+    height: 56px;
+    background: var(--ink);
+  }
+  .hero {
+    min-height: 100svh;
+    padding-top: 72px;
+    padding-bottom: 16px;
+    gap: 12px;
+  }
+  .identity {
+    margin: 0;
+  }
+  h1 {
+    font-size: 22svh;
+    margin-top: 10px;
+  }
+  .stage {
+    inset: 56px 0 0 42%;
+  }
+  .stage .art,
+  .orbit {
+    top: 40%;
+    left: 45%;
+    width: 64svh;
+  }
+  .hero .pitch {
+    padding: 0;
+  }
+  .hero .pitch p,
+  .hero .index {
+    display: none;
+  }
+  .hero .playback {
+    bottom: 20px;
+  }
+  .hero .actions {
+    gap: 10px;
+  }
+  .hero .btn {
+    font-size: 15px;
+    min-height: 44px;
+  }
+  .hero .pitch h2 {
+    font-size: 20px;
+  }
+  @media (max-width: 800px) {
+    .hero {
+      padding-block: 62px 64px;
+      gap: 8px;
+    }
+    .hero .playback {
+      bottom: 64px;
+    }
+    .stage .art {
+      top: 33%;
+      width: 55svh;
+    }
+    h1 {
+      font-size: 19svh;
+      margin-top: 6px;
+    }
+    .identity small {
+      margin-bottom: 0;
+    }
+    .hero .actions {
+      width: auto;
+      gap: 12px;
+    }
+    .hero .pitch {
+      position: absolute;
+      bottom: 65px;
+      left: 56%;
+    }
+    .hero .pitch h2 {
+      font-size: 17px;
+    }
+    .hero .btn {
+      font-size: 14px;
+      padding: 0 8px;
+    }
+    .hero .textBtn {
+      padding: 0;
+    }
+    @media (max-width: 600px) {
+      .hero .pitch {
+        display: none;
+      }
+    }
   }
 }

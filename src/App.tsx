@@ -29,17 +29,24 @@ function NavigationBar() {
         .querySelector("header")
         ?.classList.toggle("compact", scrollY > 40);
       set(
-        links
-          .filter(
-            ([id]) =>
-              document.getElementById(id)!.getBoundingClientRect().top < 160,
-          )
-          .at(-1)?.[0] || "",
+        links.find(([id]) => {
+          const rect = document.getElementById(id)!.getBoundingClientRect();
+          return rect.top <= 160 && rect.bottom > 160;
+        })?.[0] ?? "",
       );
     }
     scroll();
     window.addEventListener("scroll", scroll);
-    return () => removeEventListener("scroll", scroll);
+    const desktop = matchMedia("(min-width: 801px)");
+    function layoutChanged() {
+      if (desktop.matches) menu.current?.close();
+      scroll();
+    }
+    desktop.addEventListener("change", layoutChanged);
+    return () => {
+      removeEventListener("scroll", scroll);
+      desktop.removeEventListener("change", layoutChanged);
+    };
   }, []);
   return (
     <>

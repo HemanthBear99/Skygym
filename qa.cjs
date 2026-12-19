@@ -34,18 +34,20 @@ fs.mkdirSync("screenshots", { recursive: true });
           width === 768 ? 1024 : width > 1500 ? 1080 : width > 800 ? 900 : 844,
       });
       await p.waitForTimeout(100);
-      console.log(
-        width,
-        await p.evaluate(() => [
-          document.body.scrollWidth,
-          ...[
-            ...document.querySelectorAll(
-              "h2,h1,.end,.btn,.row button,.hero .actions",
-            ),
-          ]
-            .filter((e) => e.scrollWidth > e.clientWidth + 2)
-            .map((e) => e.innerText),
-        ]),
+      const bounds = await p.evaluate(() => [
+        document.body.scrollWidth,
+        ...[
+          ...document.querySelectorAll(
+            "h2,h1,.end,.btn,.row button,.hero .actions",
+          ),
+        ]
+          .filter((e) => e.scrollWidth > e.clientWidth + 2)
+          .map((e) => e.innerText),
+      ]);
+      assert.deepEqual(
+        bounds,
+        [width],
+        "Overflow at " + width + "px: " + bounds,
       );
       if ([1440, 390, 768, 375, 1920].includes(width)) {
         const base = "screenshots/" + width;
@@ -79,10 +81,12 @@ fs.mkdirSync("screenshots", { recursive: true });
     assert(p.url().endsWith("#visit"));
     await click(".hero .textBtn");
     assert(p.url().endsWith("#gym"));
-    await click('[aria-label="Next slide"]');
-    await p.waitForTimeout(300);
-    console.log(await loc("#experience [aria-live]").innerText());
+    for (let slide = 2; slide <= 6; slide++) {
+      await click('[aria-label="Next slide"]');
+      await loc('#experience progress[value="' + slide + '"]').waitFor();
+    }
     await loc(".rail").press("ArrowLeft");
+    await loc('#experience progress[value="5"]').waitFor();
     for (let i = 0; i < 5; i++) {
       const r = loc(".focusGrid .row").nth(i);
       await r.locator("button").click();
@@ -125,6 +129,15 @@ fs.mkdirSync("screenshots", { recursive: true });
     await click('[aria-label="Open menu"]');
     await p.keyboard.press("Escape");
     assert(await loc("dialog").isHidden());
+    await click('[aria-label="Open menu"]');
+    await p.setViewportSize({ width: 844, height: 390 });
+    await loc("dialog").waitFor({ state: "hidden" });
+    assert(
+      await loc(".hero .actions").evaluate(
+        (el) => el.getBoundingClientRect().bottom <= innerHeight,
+      ),
+    );
+    await p.setViewportSize({ width: 375, height: 812 });
     await click('[aria-label="Open menu"]');
     await click('dialog [href="#training"]');
     await click('.dock [href="#enquire"]');

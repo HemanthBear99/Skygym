@@ -85,11 +85,11 @@ export function Gallery() {
     <section id="experience">
       <small>03 / The space</small>
       <h2>
-        Inside
+        Inside{" "}
         <br />
         Sky Gym<span>.</span>
       </h2>
-      <div className="flex justify-between items-center mb-5">
+      <div className="galleryControls flex justify-between items-center mb-5">
         <small aria-live="polite">Brand studies / 0{n + 1} of 06</small>
         <div className="flex gap-2">
           <button

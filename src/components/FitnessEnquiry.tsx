@@ -14,7 +14,7 @@ export function FitnessEnquiry({ initial }: { initial: number }) {
     say("");
     requestAnimationFrame(() => {
       box.current?.focus({ preventScroll: true });
-      box.current?.scrollIntoView({ block: "nearest" });
+      box.current?.scrollIntoView({ block: "start" });
     });
   }
   const message = step === 3 ? (edit ?? generate(answers, lang)) : "";
@@ -23,9 +23,9 @@ export function FitnessEnquiry({ initial }: { initial: number }) {
       <div>
         <small>04 / Your first step</small>
         <h2>
-          Let’s plan
+          Let’s plan{" "}
           <br />
-          your first
+          your first{" "}
           <br />
           visit<span>.</span>
         </h2>
